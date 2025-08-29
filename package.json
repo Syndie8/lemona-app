@@ -1,0 +1,18 @@
+{
+  "name": "lemona",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "cd apps/mobile && expo start",
+    "server": "cd apps/server && uvicorn main:app --reload",
+    "worker": "cd apps/server && celery -A worker.celery_app worker --loglevel=info",
+    "dev": "concurrently \"npm run server\" \"npm run worker\" \"npm run mobile\""
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}
